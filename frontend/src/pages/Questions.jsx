@@ -1,6 +1,12 @@
 import "./../styles/Questions.css";
 import { useNavigate } from "react-router-dom";
 
+import AnimatedBackground from "../components/AnimatedBackground";
+import GlassCard from "../components/GlassCard";
+import PrimaryButton from "../components/PrimaryButton";
+import PageHeader from "../components/PageHeader";
+import QuestionCard from "../components/QuestionCard";
+
 function Questions() {
 
     const navigate = useNavigate();
@@ -8,6 +14,12 @@ function Questions() {
     const role = localStorage.getItem("role");
 
     const questions = localStorage.getItem("questions");
+
+    const questionList = questions
+        ? questions
+            .split("\n")
+            .filter((q) => q.trim() !== "")
+        : [];
 
     function copyQuestions() {
 
@@ -21,43 +33,47 @@ function Questions() {
 
         <div className="questions-page">
 
-            <div className="questions-card">
+            <AnimatedBackground />
 
-                <span className="badge">
+            <GlassCard>
 
-                    AI Generated Questions
+                <PageHeader
 
-                </span>
+                    badge="🤖 AI Generated Questions"
 
-                <h1>
+                    title={role}
 
-                    {role}
+                    subtitle="Practice these interview questions before your next interview."
 
-                </h1>
+                />
 
-                <p>
+                <div className="question-list">
 
-                    Practice these interview questions before your next interview.
+                    {questionList.map((question, index) => (
 
-                </p>
+                        <QuestionCard
 
-                <pre>
+                            key={index}
 
-                    {questions}
+                            number={index + 1}
 
-                </pre>
+                            question={question}
+
+                        />
+
+                    ))}
+
+                </div>
 
                 <div className="buttons">
 
-                    <button onClick={copyQuestions}>
+                    <PrimaryButton onClick={copyQuestions}>
 
-                        📋 Copy
+                        📋 Copy Questions
 
-                    </button>
+                    </PrimaryButton>
 
-                    <button
-
-                        className="secondary"
+                    <PrimaryButton
 
                         onClick={() => navigate("/generate")}
 
@@ -65,11 +81,11 @@ function Questions() {
 
                         🔄 Generate Again
 
-                    </button>
+                    </PrimaryButton>
 
                 </div>
 
-            </div>
+            </GlassCard>
 
         </div>
 

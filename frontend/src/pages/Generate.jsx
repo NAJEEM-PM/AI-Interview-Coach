@@ -1,6 +1,12 @@
 import "./../styles/Generate.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+
+import AnimatedBackground from "../components/AnimatedBackground";
+import GlassCard from "../components/GlassCard";
+import PrimaryButton from "../components/PrimaryButton";
+import PageHeader from "../components/PageHeader";
 
 function Generate() {
 
@@ -8,60 +14,53 @@ function Generate() {
 
   const navigate = useNavigate();
 
- function generate() {
+  function generate() {
 
-  if (role.trim() === "") {
-    alert("Please enter a job role.");
-    return;
+    if (role.trim() === "") {
+      alert("Please enter a job role.");
+      return;
+    }
+
+    localStorage.setItem("role", role);
+
+    navigate("/loading");
+
   }
 
-  localStorage.setItem("role", role);
-
-  navigate("/loading");
-
-}
   return (
 
     <div className="generate-page">
 
-      <div className="generate-card">
+      <AnimatedBackground />
 
-        <span className="small-tag">
-          AI Interview Generator
-        </span>
+      <GlassCard>
 
-        <h1>
-          Generate Interview Questions
-        </h1>
-
-        <p>
-
-          Enter your desired job role below.
-
-          Our AI will generate realistic interview
-          questions to help you prepare.
-
-        </p>
-
-        <input
-
-          type="text"
-
-          placeholder="Example: Software Engineer"
-
-          value={role}
-
-          onChange={(e) => setRole(e.target.value)}
-
-        />
-
-        <button onClick={generate}>
-
-          Generate with AI
-
+        <button
+          className="back-btn"
+          onClick={() => navigate("/")}
+        >
+          <ArrowLeft size={18} />
+          Back
         </button>
 
-      </div>
+        <PageHeader
+          badge="AI Interview Generator"
+          title="Generate Personalized Interview Questions"
+          subtitle="Enter your dream job role and let our AI generate realistic interview questions tailored specifically for your target position."
+        />
+
+        <input
+          type="text"
+          placeholder="Example: Software Engineer"
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+        />
+
+        <PrimaryButton onClick={generate}>
+          ✨ Generate with AI
+        </PrimaryButton>
+
+      </GlassCard>
 
     </div>
 

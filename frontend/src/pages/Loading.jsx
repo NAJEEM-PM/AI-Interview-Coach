@@ -1,16 +1,44 @@
 import "./../styles/Loading.css";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import AnimatedBackground from "../components/AnimatedBackground";
+import GlassCard from "../components/GlassCard";
+import LoadingSpinner from "../components/LoadingSpinner";
+import PageHeader from "../components/PageHeader";
 
 function Loading() {
 
     const navigate = useNavigate();
 
+    const [status, setStatus] = useState("Analyzing your role...");
+
     useEffect(() => {
 
-        async function fetchQuestions() {
+        const messages = [
+            "Analyzing your role...",
+            "Understanding industry requirements...",
+            "Generating personalized interview questions...",
+            "Finalizing AI response..."
+        ];
 
-            try {
+        let index = 0;
+
+        const interval = setInterval(() => {
+
+            index++;
+
+            if(index < messages.length){
+
+                setStatus(messages[index]);
+
+            }
+
+        },1200);
+
+        async function fetchQuestions(){
+
+            try{
 
                 const role = localStorage.getItem("role");
 
@@ -25,11 +53,17 @@ function Loading() {
                     data.questions
                 );
 
+                clearInterval(interval);
+
                 navigate("/questions");
 
-            } catch (error) {
+            }
+
+            catch(error){
 
                 console.log(error);
+
+                clearInterval(interval);
 
                 alert("Unable to connect to AI.");
 
@@ -39,27 +73,29 @@ function Loading() {
 
         fetchQuestions();
 
-    }, []);
+        return ()=>clearInterval(interval);
 
-    return (
+    },[]);
+
+    return(
 
         <div className="loading-page">
 
-            <div className="loading-card">
+            <AnimatedBackground />
 
-                <div className="loader"></div>
+            <GlassCard>
 
-                <h1>
+                <LoadingSpinner />
 
-                    AI is preparing your interview...
+                <PageHeader
 
-                </h1>
+                    badge="Google Gemini AI"
 
-                <p>
+                    title="Preparing Your Interview"
 
-                    Analyzing your role...
+                    subtitle={status}
 
-                </p>
+                />
 
                 <div className="progress">
 
@@ -67,14 +103,13 @@ function Loading() {
 
                 </div>
 
-                <span>
+                <div className="loading-footer">
 
-                    Google Gemini AI is generating
-                    personalized interview questions...
+                    Please wait while AI creates personalized interview questions for you.
 
-                </span>
+                </div>
 
-            </div>
+            </GlassCard>
 
         </div>
 

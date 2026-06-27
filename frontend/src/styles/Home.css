@@ -3,8 +3,11 @@
 *{
 
 margin:0;
+
 padding:0;
+
 box-sizing:border-box;
+
 font-family:'Inter',sans-serif;
 
 }
@@ -18,17 +21,16 @@ overflow-x:hidden;
 }
 
 .home{
+
 min-height:100vh;
-
-padding:40px 20px;
-
-overflow-y:auto;
 
 display:flex;
 
 justify-content:center;
 
 align-items:center;
+
+padding:40px;
 
 background:linear-gradient(135deg,#020617,#0f172a);
 
@@ -38,176 +40,44 @@ overflow:hidden;
 
 }
 
-.hero-card{
+/* ---------- Tech Stack ---------- */
 
-width:750px;
+.tech-stack{
 
-padding:60px;
+display:flex;
 
-border-radius:30px;
+justify-content:center;
 
-background:rgba(255,255,255,.08);
+gap:15px;
 
-backdrop-filter:blur(20px);
+margin-top:35px;
 
-border:1px solid rgba(255,255,255,.12);
-
-text-align:center;
-
-color:white;
-
-z-index:10;
-
-animation:fadeUp 1s;
+flex-wrap:wrap;
 
 }
 
-.badge{
-
-display:inline-block;
+.tech-item{
 
 padding:10px 18px;
 
-border-radius:50px;
+border-radius:30px;
 
-background:#2563eb;
+background:rgba(255,255,255,.05);
 
-font-size:14px;
-
-margin-bottom:25px;
-
-}
-
-h1{
-
-font-size:68px;
-
-font-weight:800;
-
-line-height:1.1;
-
-margin-bottom:25px;
-
-}
-
-.hero-card p{
-
-font-size:19px;
-
-line-height:1.8;
+border:1px solid rgba(255,255,255,.08);
 
 color:#cbd5e1;
 
-margin-bottom:40px;
-
-}
-
-button{
-
-padding:18px 40px;
-
-font-size:18px;
-
-border:none;
-
-border-radius:50px;
-
-background:#3b82f6;
-
-color:white;
-
-cursor:pointer;
+font-size:15px;
 
 transition:.35s;
 
 }
 
-button:hover{
+.tech-item:hover{
 
-transform:translateY(-4px) scale(1.05);
+transform:translateY(-5px);
 
-box-shadow:0 15px 35px rgba(59,130,246,.45);
-
-}
-
-.tech{
-
-margin-top:35px;
-
-color:#94a3b8;
-
-font-size:15px;
-
-}
-
-.blob{
-
-position:absolute;
-
-border-radius:50%;
-
-filter:blur(90px);
-
-animation:float 8s infinite ease-in-out;
-
-}
-
-.blob1{
-
-width:350px;
-
-height:350px;
-
-background:#2563eb;
-
-top:-80px;
-
-left:-100px;
-
-}
-
-.blob2{
-
-width:300px;
-
-height:300px;
-
-background:#7c3aed;
-
-bottom:-60px;
-
-right:-60px;
-
-animation-delay:2s;
-
-}
-
-@keyframes float{
-
-50%{
-
-transform:translateY(-35px);
-
-}
-
-}
-
-@keyframes fadeUp{
-
-from{
-
-opacity:0;
-
-transform:translateY(60px);
-
-}
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
+background:rgba(255,255,255,.12);
 
 }
