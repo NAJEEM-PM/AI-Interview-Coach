@@ -81,3 +81,8 @@ transform:translateY(-5px);
 background:rgba(255,255,255,.12);
 
 }
+.last-role {
+  color: #93c5fd;
+  margin-bottom: 20px;
+  font-weight: 500;
+}

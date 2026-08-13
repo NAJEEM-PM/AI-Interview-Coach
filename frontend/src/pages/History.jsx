@@ -1,0 +1,1 @@
+function History() { return ( <div style={{ padding: 40, color: "white" }}> <h1>Interview History</h1> <p>No history yet</p> </div> ); } export default History;

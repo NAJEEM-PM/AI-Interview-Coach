@@ -11,15 +11,18 @@ import PageHeader from "../components/PageHeader";
 function Generate() {
 
   const [role, setRole] = useState("");
+  const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
   function generate() {
 
     if (role.trim() === "") {
-      alert("Please enter a job role.");
+      setError("Please enter a job role");
       return;
     }
+
+    setError("");
 
     localStorage.setItem("role", role);
 
@@ -53,8 +56,13 @@ function Generate() {
           type="text"
           placeholder="Example: Software Engineer"
           value={role}
-          onChange={(e) => setRole(e.target.value)}
+          onChange={(e) => {
+            setRole(e.target.value);
+            setError("");
+          }}
         />
+
+        {error && <p className="error-text">{error}</p>}
 
         <PrimaryButton onClick={generate}>
           ✨ Generate with AI
